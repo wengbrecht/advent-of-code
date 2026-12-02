@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>
+#include <chrono>
 #include <string>
 #include <vector>
 #include <unordered_map>
@@ -19,9 +20,6 @@ const std::string src = "day01.txt";
 long string_to_int(const std::string& str) {
     long result = 0;
     for (char c : str) {
-        if (c < '0' || c > '9') {
-            throw std::invalid_argument("Invalid character in string: " + str);
-        }
         result = result * 10 + (c - '0');
     }
     return result;
@@ -43,7 +41,6 @@ long part1(std::ifstream &file) {
                 return a.second < b.second;
             }
         );
-        //std::cout << max_it->first << std::endl;
         out *= string_to_int(max_it->first);
         max_it->second = 0;
     }
@@ -53,18 +50,17 @@ long part1(std::ifstream &file) {
 
 long part2(std::ifstream &file) {
     std::unordered_map<std::string, int> map;
-    long out = 1;
     for (std::string line; std::getline(file, line);) {
         map[line]++;
     }
 
-
+    long out = 1;
     for (int i = 0; i<3; i++){
         auto min_it = std::min_element(
             map.begin(), 
             map.end(),
             [](const auto& a, const auto& b) {
-                return a.second < b.second; // Keep '<' here!
+                return a.second < b.second;
             }
         );
         //std::cout << max_it->first << std::endl;
