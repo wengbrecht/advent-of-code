@@ -43,8 +43,16 @@ exit /b 1
 
 const std::string src = "DAYNAME.txt";
 
+/*
+    std::vector<std::string> lines;
+    for (std::string line; std::getline(file, line);) {
+        lines.push_back(line);
+        std::cout << line << std::endl;
+    }
+*/
+
 long part1(std::ifstream &file) {
-    return out;
+    return 0;
 }
 
 long part2(std::ifstream &file) {
