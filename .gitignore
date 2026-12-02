@@ -1,0 +1,9 @@
+# puzzle inputs
+*.txt
+
+# build output
+*.exe
+
+# local notes and editor settings
+CLAUDE.md
+.vscode/
