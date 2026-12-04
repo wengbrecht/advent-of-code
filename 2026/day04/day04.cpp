@@ -1,6 +1,7 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
 
 const std::string src = "day04.txt";
@@ -24,30 +25,25 @@ int max(int a, int b){
 }
 
 long part1(std::ifstream &file) {
-    /*
-    Visualize wrapping the barcode after n colors, 
-        if each column is the same color it works.
-    My initial solution is going to guess and check each number of inputs
-        starting from # of unique colors
-    */
     int out = 0;
     for (std::string line; std::getline(file, line);) { //each barcode
-        std::cout << line << std::endl;
-        line += '?'; // shouldve used a map, this is my quick fix
-        for (int i = max(1,getNumUnique(line)); i < line.size(); i++) { //guess
-            std::string instr(i, '?');
+        //std::cout << line << std::endl;
+        for (int guess = max(1,getNumUnique(line)); guess<=line.length(); guess++) {
+            std::unordered_map<int, char> map;
             bool pass = true;
-            for (int j = 0; j<line.size() && pass; j++) { //check each char
-                if (line[j] == '?') continue;
-                if (instr[j%i] == '?') instr[j%i] = line[j];
-                if (instr[j%i] != line[j]) pass = false;
+            for (int i = 0; i < line.length() && pass; i++) {
+                if (line[i] != '?') {
+                    if (map.count(i % guess) && map[i%guess] != line[i])
+                        pass = false;
+                    map.emplace(i%guess, line[i]);
+                }
             }
-            std::cout << i << " " << pass << "  " << instr << std::endl;
             if (pass) {
-                std::cout << i << std::endl; out += i; break;
+                out += guess;
+                break;
             }
         }
-        //return out;
+        
     }
 
 
@@ -99,7 +95,7 @@ int main() {
     std::cout << part1(file) << std::endl;
     file.clear();
     file.seekg(0, std::ios::beg);
-    std::cout << part2(file) << std::endl;
+    //std::cout << part2(file) << std::endl;
 
     return 0;
 }
